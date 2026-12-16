@@ -1,0 +1,209 @@
+{
+  "width": 1120,
+  "height": 747,
+  "objects": [
+    {
+      "label": "person",
+      "box": [
+        319,
+        383,
+        91,
+        140
+      ],
+      "score": 0.999339
+    },
+    {
+      "label": "person",
+      "box": [
+        283,
+        288,
+        46,
+        53
+      ],
+      "score": 0.9989
+    },
+    {
+      "label": "person",
+      "box": [
+        427,
+        290,
+        59,
+        45
+      ],
+      "score": 0.9987
+    },
+    {
+      "label": "person",
+      "box": [
+        1020,
+        290,
+        71,
+        105
+      ],
+      "score": 0.998425
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        306,
+        501,
+        73,
+        33
+      ],
+      "score": 0.995719
+    },
+    {
+      "label": "person",
+      "box": [
+        382,
+        112,
+        9,
+        26
+      ],
+      "score": 0.960091
+    },
+    {
+      "label": "person",
+      "box": [
+        452,
+        129,
+        12,
+        17
+      ],
+      "score": 0.928246
+    },
+    {
+      "label": "person",
+      "box": [
+        342,
+        131,
+        13,
+        13
+      ],
+      "score": 0.86397
+    },
+    {
+      "label": "person",
+      "box": [
+        363,
+        133,
+        10,
+        9
+      ],
+      "score": 0.804436
+    },
+    {
+      "label": "person",
+      "box": [
+        449,
+        130,
+        32,
+        18
+      ],
+      "score": 0.577652
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        384,
+        324,
+        41,
+        10
+      ],
+      "score": 0.448505
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        463,
+        140,
+        18,
+        8
+      ],
+      "score": 0.413263
+    },
+    {
+      "label": "person",
+      "box": [
+        416,
+        106,
+        8,
+        14
+      ],
+      "score": 0.36427
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        1044,
+        376,
+        66,
+        39
+      ],
+      "score": 0.285906
+    },
+    {
+      "label": "person",
+      "box": [
+        419,
+        107,
+        7,
+        13
+      ],
+      "score": 0.166749
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        83,
+        503,
+        282,
+        48
+      ],
+      "score": 0.157132
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        384,
+        325,
+        69,
+        13
+      ],
+      "score": 0.151064
+    },
+    {
+      "label": "surfboard",
+      "box": [
+        1037,
+        355,
+        43,
+        39
+      ],
+      "score": 0.12974
+    }
+  ],
+  "classes": [
+    "__background__",
+    "aeroplane",
+    "bicycle",
+    "bird",
+    "boat",
+    "bottle",
+    "bus",
+    "car",
+    "cat",
+    "chair",
+    "cow",
+    "diningtable",
+    "dog",
+    "horse",
+    "motorbike",
+    "person",
+    "pottedplant",
+    "sheep",
+    "sofa",
+    "train",
+    "tvmonitor"
+  ]
+}

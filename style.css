@@ -23,7 +23,7 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .painting .previous{transition:opacity .75s}
 .painting:after{content:"";background:linear-gradient(180deg,rgba(236,246,253,.46),transparent 19%,transparent 79%,rgba(1,16,40,.32) 100%),linear-gradient(90deg,rgba(243,249,250,.25),transparent 54%)}
 [data-phase=night] .painting:after{background:linear-gradient(180deg,rgba(2,12,38,.17),transparent 23%,transparent 76%,rgba(2,12,33,.35))}
-.nav,.hero-footer,.lab-title,.controls,.readout,footer,.contact{display:flex;justify-content:space-between;align-items:center}
+.nav,.hero-footer,.lab-title,footer,.contact{display:flex;justify-content:space-between;align-items:center}
 .nav,.hero-footer{position:absolute;left:var(--edge);right:var(--edge);z-index:2}
 .nav{top:clamp(24px,4.6vh,60px)}
 .brand{display:inline-flex;align-items:center}
@@ -49,7 +49,7 @@ nav svg,footer svg{width:16px;height:16px;transition:transform .25s}
 @keyframes bounce{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.25)}}
 .intro{position:absolute;left:var(--left);top:42%;transform:translateY(-50%);width:min(48vw,850px)}
 .role{gap:13px;font-size:clamp(12px,.94vw,17px);letter-spacing:.15em;font-weight:800;line-height:1.5;text-transform:uppercase}
-.phases time,.kicker,.readout,.tabs small{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.phases time,.kicker{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
 .phases time{letter-spacing:.025em;font-weight:500;font-size:1.04em}
 .role i{height:9px;width:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px #ff6a3028;margin-left:4px}
 h1{margin:clamp(10px,1.5vh,24px) 0 clamp(18px,2.4vh,32px) -.035em;font:720 min(10.1vw,17.2vh,185px)/.98 Heading,sans-serif;letter-spacing:-.051em}
@@ -94,33 +94,13 @@ h1 span{color:var(--orange);margin-left:.012em}
 .phases button:last-child[aria-pressed=true] svg{color:#ffaf70}
 #robot{position:absolute;width:13vw;height:28%;left:75%;top:46%;cursor:pointer;transform:rotate(8deg);border-radius:30%}
 .wrap{width:min(83.6vw,1420px);margin:auto}
-.lab{padding:clamp(78px,9vw,175px) 0}
 .kicker{gap:12px;letter-spacing:.08em;font-size:13px;color:#4c5967;font-weight:600}
 .kicker i{background:var(--orange);width:9px;height:9px;border-radius:50%}
-.lab-title{margin:32px 0 clamp(45px,5vw,90px);align-items:baseline}
 h2{font-family:Heading,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(44px,5vw,94px);letter-spacing:-.056em;line-height:1.14;font-weight:690}
-.lab-title span{color:#485464;font-size:clamp(15px,1.26vw,22px)}
-.work-area{display:grid;grid-template-columns:32% 61%;gap:7%;align-items:start}
-.tabs{border-bottom:1px solid #afb8c1;scroll-margin-top:48px}
-.tabs button{display:flex;width:100%;gap:clamp(15px,2vw,30px);align-items:center;text-align:left;border-top:1px solid #bcc4c9;font-weight:620;padding:clamp(21px,1.88vw,35px) 2px;line-height:1.2;font-size:clamp(18px,1.65vw,31px);letter-spacing:-.03em;transition:color .23s}
-.tabs small{font-size:13px;font-weight:400;letter-spacing:.01em}
-.tabs svg{width:22px;margin-left:auto;opacity:0;transform:translateX(-10px);transition:opacity .2s,transform .22s}
-.tabs button[aria-selected=true],.tabs button:hover,.lab-question:hover{color:#ca420e}
-.tabs button[aria-selected=true] svg,.tabs button:hover svg{opacity:1;transform:none}
-.stage{position:relative;background:#0c1c33;border-radius:20px 20px 0 0;overflow:hidden}
 #screen{display:block;width:100%;height:auto;aspect-ratio:960/432}
-.readout{position:absolute;top:0;left:0;right:0;padding:4% 4.5%;font-size:clamp(11px,.93vw,17px);color:#e7f0ff;letter-spacing:.05em}
-#submeter{color:#ff9d69}
-.controls{background:#12263e;color:#fffef7;padding:18px 4.5%;border-radius:0 0 20px 20px;gap:24px}
-.controls button,.quick{border-radius:40px;background:var(--paper);color:var(--ink);min-height:43px;padding:0 21px;font-size:14px;font-weight:700;transition:background .2s}
-.controls button:hover,.quick:hover{background:#ffb990}
-.adjust{display:grid;flex:1;grid-template-columns:auto auto;row-gap:9px;font-size:13px;max-width:70%}
-.adjust output{text-align:right;font:14px monospace}
-.adjust input{grid-column:1/3;accent-color:#ff8346;width:100%;margin:0;cursor:pointer}
-.experiment h3{font-size:clamp(19px,1.48vw,27px);margin:30px 0 13px;line-height:1.5;font-weight:700;letter-spacing:-.015em}
-.experiment p,#about p{font-size:clamp(16px,1.18vw,22px);color:#48566a;line-height:1.88;text-wrap:pretty}
-.lab-question{margin-top:21px;gap:9px;text-align:left;font-size:15px;font-weight:650}
-.lab-question svg:first-child{width:18px}
+.quick{border-radius:40px;background:var(--paper);color:var(--ink);min-height:43px;padding:0 21px;font-size:14px;font-weight:700;transition:background .2s}
+.quick:hover{background:#ffb990}
+#about p{font-size:clamp(16px,1.18vw,22px);color:#48566a;line-height:1.88;text-wrap:pretty}
 #about{background:#e1ebf1;padding:clamp(68px,7vw,130px) 0 30px}
 #about h2{margin:44px 0 25px}
 #about p{max-width:42em;font-size:clamp(18px,1.53vw,28px);color:#314359}
@@ -165,8 +145,7 @@ dialog[open]{animation:open .22s ease-out}
   #robot{left:80%}
 }
 @media(max-width:960px){
-  .wrap{width:88%}.work-area{grid-template-columns:33% 63%;gap:4%}.tabs button{gap:12px;font-size:18px}
-  .tabs svg{width:17px}.adjust{max-width:none}.controls button{padding:0 15px}
+  .wrap{width:88%}
 }
 @media(max-width:800px){
   :root{--edge:6vw;--left:7vw}
@@ -189,13 +168,7 @@ dialog[open]{animation:open .22s ease-out}
   .phases button:last-child{padding:0 9px 0 13px}
   .explore{gap:8px;font-size:13px}
   #robot{top:67%;height:19%;left:60%;width:27%}
-  .work-area{display:block}.lab-title{display:block;margin:20px 0 30px}.lab-title span{display:block;margin-top:16px}
-  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px;border:0;gap:0 13px}
-  .tabs button{padding:13px 0;font-size:15px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;height:100%;letter-spacing:-.02em}
-  .tabs small{display:block;font-size:11px;margin-bottom:5px}.tabs svg{display:none}
-  .tabs button[aria-selected=true]{border-top-color:currentColor}
-  .controls{gap:14px}.experiment h3{margin-top:22px}
-  .readout{font-size:10px}.contact{margin:32px 0 68px;gap:8px;flex-wrap:wrap}
+  .contact{margin:32px 0 68px;gap:8px;flex-wrap:wrap}
   #about h2{font-size:clamp(32px,7vw,50px);letter-spacing:-.05em}#about p{font-size:16px}
   .chat-head h2{font-size:18px}.dialog-inner{padding:17px;gap:12px}
 }
@@ -214,15 +187,12 @@ dialog[open]{animation:open .22s ease-out}
   .intro{top:clamp(83px,11.8svh,130px)}
   .ask{height:53px}
   .ask input::placeholder{font-size:14px}
-  .tabs button{font-size:clamp(13px,3.65vw,16px)}
-  .readout{letter-spacing:0;font-size:9px}
-  .controls{padding:12px 15px}.controls button{min-height:40px;font-size:12px}.adjust{font-size:12px}.adjust output{font-size:12px}
-  .adjust input{min-width:0}.chat-head{gap:7px}
+  .chat-head{gap:7px}
   #clear,#dismiss{width:35px;height:35px}#reply{flex:none}
   footer{gap:18px}
 }
 @media(max-height:745px) and (max-width:800px){.intro{top:76px}.painting{height:55%}.ask-wrap{margin-top:15px}h1{margin:7px 0 12px}}
-@media(max-width:370px){.suggestions button{font-size:10.5px}.tabs button{font-size:12px}.tagline{font-size:13.5px}.controls{gap:10px}.controls button{padding:0 10px}}
+@media(max-width:370px){.suggestions button{font-size:10.5px}.tagline{font-size:13.5px}}
 @media(min-width:801px) and (max-width:1160px) and (max-aspect-ratio:7/5){
   .nav{top:30px}.hero-footer{bottom:36px}.ask-wrap{margin-top:35px}
   .intro{top:40%}h1{margin-bottom:22px}

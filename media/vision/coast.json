@@ -1,0 +1,279 @@
+{
+  "width": 1120,
+  "height": 1120,
+  "objects": [
+    {
+      "label": "person",
+      "box": [
+        54,
+        376,
+        69,
+        207
+      ],
+      "score": 0.999249
+    },
+    {
+      "label": "person",
+      "box": [
+        21,
+        395,
+        38,
+        133
+      ],
+      "score": 0.996399
+    },
+    {
+      "label": "person",
+      "box": [
+        321,
+        404,
+        73,
+        160
+      ],
+      "score": 0.994617
+    },
+    {
+      "label": "car",
+      "box": [
+        255,
+        344,
+        47,
+        30
+      ],
+      "score": 0.99063
+    },
+    {
+      "label": "person",
+      "box": [
+        222,
+        393,
+        97,
+        180
+      ],
+      "score": 0.989819
+    },
+    {
+      "label": "bicycle",
+      "box": [
+        334,
+        483,
+        52,
+        122
+      ],
+      "score": 0.985342
+    },
+    {
+      "label": "bicycle",
+      "box": [
+        237,
+        493,
+        82,
+        127
+      ],
+      "score": 0.976079
+    },
+    {
+      "label": "person",
+      "box": [
+        124,
+        376,
+        51,
+        124
+      ],
+      "score": 0.966811
+    },
+    {
+      "label": "car",
+      "box": [
+        435,
+        520,
+        620,
+        425
+      ],
+      "score": 0.908322
+    },
+    {
+      "label": "truck",
+      "box": [
+        311,
+        319,
+        89,
+        105
+      ],
+      "score": 0.693583
+    },
+    {
+      "label": "backpack",
+      "box": [
+        256,
+        424,
+        50,
+        62
+      ],
+      "score": 0.646464
+    },
+    {
+      "label": "bicycle",
+      "box": [
+        129,
+        428,
+        32,
+        96
+      ],
+      "score": 0.611259
+    },
+    {
+      "label": "person",
+      "box": [
+        121,
+        338,
+        15,
+        41
+      ],
+      "score": 0.416348
+    },
+    {
+      "label": "person",
+      "box": [
+        155,
+        382,
+        29,
+        114
+      ],
+      "score": 0.411945
+    },
+    {
+      "label": "bus",
+      "box": [
+        309,
+        318,
+        94,
+        104
+      ],
+      "score": 0.361143
+    },
+    {
+      "label": "person",
+      "box": [
+        110,
+        394,
+        20,
+        95
+      ],
+      "score": 0.298266
+    },
+    {
+      "label": "car",
+      "box": [
+        291,
+        343,
+        25,
+        26
+      ],
+      "score": 0.292368
+    },
+    {
+      "label": "car",
+      "box": [
+        309,
+        320,
+        92,
+        104
+      ],
+      "score": 0.291783
+    },
+    {
+      "label": "truck",
+      "box": [
+        454,
+        523,
+        590,
+        438
+      ],
+      "score": 0.26797
+    },
+    {
+      "label": "handbag",
+      "box": [
+        264,
+        423,
+        45,
+        64
+      ],
+      "score": 0.263895
+    },
+    {
+      "label": "person",
+      "box": [
+        148,
+        363,
+        18,
+        33
+      ],
+      "score": 0.237979
+    },
+    {
+      "label": "person",
+      "box": [
+        156,
+        384,
+        42,
+        167
+      ],
+      "score": 0.189985
+    },
+    {
+      "label": "backpack",
+      "box": [
+        141,
+        397,
+        33,
+        45
+      ],
+      "score": 0.123284
+    },
+    {
+      "label": "person",
+      "box": [
+        151,
+        334,
+        14,
+        34
+      ],
+      "score": 0.117877
+    },
+    {
+      "label": "person",
+      "box": [
+        126,
+        376,
+        46,
+        52
+      ],
+      "score": 0.100932
+    }
+  ],
+  "classes": [
+    "__background__",
+    "aeroplane",
+    "bicycle",
+    "bird",
+    "boat",
+    "bottle",
+    "bus",
+    "car",
+    "cat",
+    "chair",
+    "cow",
+    "diningtable",
+    "dog",
+    "horse",
+    "motorbike",
+    "person",
+    "pottedplant",
+    "sheep",
+    "sofa",
+    "train",
+    "tvmonitor"
+  ]
+}

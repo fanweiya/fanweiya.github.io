@@ -13,10 +13,11 @@
   <link rel="icon" href="./media/mark.svg">
   <link rel="canonical" href="https://fanweiya.github.io/">
   <link rel="preload" as="font" href="./fonts/bricolage-grotesque-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./lab.css">
   <title>fanweiya · Forward Deployed Engineer</title>
   <script src="./clock.js"></script>
-  <script type="module" src="./main.js"></script>
+  <script type="module" src="./main.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -57,7 +58,7 @@
             <input id="query" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="问问 AI，或聊一个现场难题…" aria-label="向 AI 提问">
             <button type="submit" class="send"><svg><use href="#arrow"/></svg></button>
           </form>
-          <div class="suggestions"><button data-ask="what">FDE 做什么？</button><button data-ask="try">试个场景</button><button data-ask="meet">怎么联系？</button></div>
+          <div class="suggestions"><button data-ask="what">FDE 做什么？</button><a href="#generate" id="hero-draw"><svg><use href="#spark"/></svg><span data-i="draw">AI 生图</span></a><button data-ask="meet">怎么联系？</button></div>
         </div>
       </div>
       <button id="robot" type="button" aria-label="和 AI 助手对话"></button>
@@ -74,18 +75,75 @@
     </section>
     <section class="lab wrap" id="lab">
       <div class="kicker"><i></i>01 / 02 &nbsp; &nbsp; WORKBENCH</div>
-      <div class="lab-title"><h2 data-i="workTitle">工程工作台</h2><span data-i="labNote">六个交互实验，看看不同选择如何影响结果。</span></div>
+      <div class="lab-title">
+        <h2 data-i="workTitle">工程工作台</h2>
+        <a href="#generate" class="jump" id="create-link"><svg><use href="#spark"/></svg><span data-i="draw">AI 生图</span><svg><use href="#slash"/></svg></a>
+      </div>
       <div class="work-area">
         <div class="tabs" role="tablist" aria-label="工作领域" id="tabs"></div>
         <article class="experiment" id="experiment" role="tabpanel">
-          <div class="stage"><canvas width="960" height="432" id="screen" role="img"></canvas>
-            <div class="readout"><span id="meter"></span><span id="submeter"></span></div>
+          <div id="generate" class="segments" hidden>
+            <button data-i="imageMode" type="button">AI 生图</button><button data-i="shapeMode" type="button">3D 雕塑</button>
           </div>
-          <div class="controls"><div class="adjust"><label for="slider" id="param"></label><output for="slider" id="val"></output><input id="slider" type="range" min="0" max="100"></div>
-          <button type="button" id="act"></button></div>
+          <div class="instrument" id="instrument">
+            <div class="viewer">
+              <div class="tool-head"><span id="meter"></span><span id="submeter"></span></div>
+              <div id="vision" hidden>
+                <div class="scene">
+                  <img id="source" alt="">
+                  <canvas id="overlay" role="img" tabindex="0"></canvas>
+                  <div id="probe" hidden><i></i><span role="status"></span></div>
+                  <div id="split" hidden>
+                    <input id="divider" type="range" min="0" max="100" value="50">
+                    <i aria-hidden="true"><b>‹ ›</b></i>
+                  </div>
+                  <button id="recover" hidden></button>
+                </div>
+                <div class="film"><div id="samples"></div>
+                  <button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5"/></svg><span></span></button>
+                </div>
+              </div>
+              <div id="studio" hidden>
+                <div id="photo"><img id="art" src="./media/vision/coast.webp" loading="lazy" alt="">
+                  <div id="processing" hidden><span></span></div>
+                </div>
+                <div class="art-info"><span id="credit"></span><a id="save-art" hidden></a></div>
+              </div>
+              <div class="stage" hidden><canvas width="960" height="432" id="screen" role="img"></canvas></div>
+            </div>
+            <div class="inspector">
+              <div id="vision-tools" hidden>
+                <div id="modes" class="segments"></div>
+                <div id="measure"><div><b id="amount"></b><span id="units"></span></div><div id="legend"></div></div>
+              </div>
+              <div id="tuning" class="controls" hidden>
+                <div class="adjust"><label for="slider" id="param"></label><output for="slider" id="val"></output>
+                  <div id="distribution" hidden></div>
+                  <input id="slider" type="range" min="0" max="100"></div>
+                <button type="button" id="act"></button>
+              </div>
+              <form id="generate-form" hidden>
+                <label for="prompt" data-i="prompt"></label>
+                <textarea id="prompt" required maxlength="800" rows="4"></textarea>
+                <div id="presets"></div>
+                <div class="models">
+                  <label><span data-i="model"></span><select id="model">
+                    <option value="sensenova-u1.5-lite">SenseNova U1.5 Lite</option>
+                    <option value="agnes-image-2.1-flash">Agnes Image 2.1 Flash</option>
+                    <option value="zimage">Z-Image</option>
+                    <option value="image" data-i="auto"></option>
+                  </select></label>
+                  <label><span data-i="ratio"></span><select id="ratio"><option>1:1</option><option>16:9</option><option>9:16</option><option>4:3</option><option>3:4</option></select></label>
+                </div>
+                <p data-i="artNote"></p>
+                <button id="make" class="primary" type="submit"></button>
+                <div id="image-status" role="status"></div>
+              </form>
+              <p id="story"></p>
+              <button class="lab-question"><svg><use href="#spark"/></svg><span id="deeper"></span><svg><use href="#slash"/></svg></button>
+            </div>
+          </div>
           <h3 id="skills"></h3>
-          <p id="story"></p>
-          <button class="lab-question"><svg><use href="#spark"/></svg><span id="deeper"></span><svg><use href="#slash"/></svg></button>
         </article>
       </div>
     </section>

@@ -1,4 +1,6 @@
-import {sketches, surroundings} from './sketches.js'
+import {vision} from './vision.js'
+import {generator} from './generator.js'
+import {sketches, surroundings} from './sketches.js?v=2'
 
 const fields = [
   {
@@ -8,9 +10,7 @@ const fields = [
     label:['形变幅度','Deformation'],action:['保存图片','Save image'],initial:38,mode:'FORM'
   },{
     title:['人工智能','Artificial intelligence'],skills:['深度学习、计算机视觉、模型训练与推理部署','Deep learning, computer vision, training and inference'],
-    text:['模型漏掉一个小目标时，我会和使用者一起看原图和标注，弄清漏检的代价。这里用星空演示一种简单的筛选规则。调高亮度阈值，看看哪些星星先失去标记。','When a model misses a small object, I review the image and labels with the people affected to learn what a miss costs. Raise the brightness threshold in this sky and see which stars lose their markers first.'],
-    ask:['降低阈值会多找出哪些错误？','What kinds of errors can a lower threshold introduce?'],
-    label:['亮度阈值','Threshold'],action:['更换星空','New sky'],initial:68,mode:'VISION'
+    initial:70,mode:'VISION'
   },{
     title:['AI Agent','AI agents'],skills:['智能体协作、工具开发、自动化','Agent coordination, tool development and automation'],
     text:['如果工具调用中断，已经完成的工作还需要再做一次吗？这里把规划、执行和复核分给三个智能体。点击恢复任务，观察它们如何从中断处继续。','When a tool call fails, how much work needs repeating? Three agents handle planning, execution and review. Resume the task to see how the completed plan is reused.'],
@@ -33,14 +33,27 @@ const fields = [
     label:['每秒请求','Requests/sec'],action:['按算力分配','Use capacity'],other:['切换轮询','Round robin'],initial:70,mode:'ROUTING'
   }
 ]
-const icons='<svg aria-hidden="true"><use href="#arrow"/></svg>'
+const paths=[
+  'M12 3 3 8v9l9 5 9-5V8zM3 8l9 5 9-5M12 13v9',
+  'M3 8V4h5m8 0h5v4m0 8v4h-5M8 20H3v-4M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  'M5 7h14v12H5zM12 7V3m-2 0h4M9 12v2m6-2v2M2 11v4m20-4v4',
+  'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+  'M3 4h18v6H3zM3 14h18v6H3zM7 7h.5M7 17h.5M12 7h5m-5 10h5'
+]
 export function workbench($,ask){
   const tabs=$('#tabs'),canvas=$('#screen'),slider=$('#slider'),act=$('#act')
   const c=canvas.getContext('2d')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const state=fields.map(f=>({value:f.initial,count:0}))
   const title=$('#meter'),right=$('#submeter')
-  let at=0,lang=0,visible=false,frame,last=0,elapsed=0,rx=0,ry=0,dragging
+  const cv=vision($),studio=generator($)
+  const creative=[...$('#generate').children]
+  const order=[1,0,2,3,4,5]
+  let imageMode=true
+  const isImage=()=>at===0&&imageMode
+  const isSketch=()=>at!==1&&!isImage()
+  let at=location.hash==='#generate'?0:1,lang=0,visible=false,frame,last=0,elapsed=0,rx=0,ry=0,dragging
   let renderShape,loading=false
   const local = pair=>pair[lang]
   const s=()=>state[at]
@@ -62,8 +75,9 @@ export function workbench($,ask){
     setText(act,local(second ? item.other : item.action))
   }
   function paint(){
+    if(!isSketch())return
     const item=fields[at],current=s(),v=current.value/100,t=elapsed
-    const unit=[current.value+'%',Math.round(v*255)+'/255',(.5+v).toFixed(2)+'×',Math.round(320+1120*v)+' px',current.value+'%',String(1+Math.round(v*29))][at]
+    const unit=[current.value+'%','',(.5+v).toFixed(2)+'×',Math.round(320+1120*v)+' px',current.value+'%',String(1+Math.round(v*29))][at]
     setText($('#val'),unit)
     setText(title,'0'+(at+1)+' / '+item.mode)
     actionText()
@@ -83,7 +97,7 @@ export function workbench($,ask){
   }
   function run(){
     cancelAnimationFrame(frame)
-    if(visible && !document.hidden){
+    if(visible && !document.hidden && isSketch()){
       if(!at)init3D()
       paint()
       last=performance.now()
@@ -93,14 +107,36 @@ export function workbench($,ask){
   function show(idx,focus=false){
     at=idx
     const item=fields[idx]
-    for(const [i,btn] of [...tabs.children].entries()){
+    for(const i of order){
+      const btn=$('#tab-'+i)
       btn.setAttribute('aria-selected',String(i===idx))
       btn.tabIndex=i===idx?0:-1
     }
     $('#experiment').setAttribute('aria-labelledby','tab-'+idx)
-    if(focus)tabs.children[idx].focus()
-    $('#param').textContent=local(item.label)
+    if(focus)$('#tab-'+idx).focus()
     $('#skills').textContent=local(item.skills)
+    $('#generate').hidden=idx!==0
+    creative.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(!imageMode))))
+    $('#vision').hidden=$('#vision-tools').hidden=idx!==1
+    $('#studio').hidden=$('#generate-form').hidden=!isImage()
+    $('#story').hidden=isImage()
+    $('.stage').hidden=act.hidden=!isSketch()
+    $('#tuning').hidden=isImage()
+    $('#distribution').hidden=true
+    $('#instrument').dataset.kind=idx===1?'vision':isImage()?'studio':'sketch'
+    if(!isSketch()){
+      cancelAnimationFrame(frame)
+      if(idx===1)cv.show(lang)
+      else{
+        studio.show(lang)
+        $('#deeper').textContent=lang?'How can I write a better image prompt?':'如何把画面描述写得更准确？'
+      }
+      return
+    }
+    slider.min=0
+    slider.removeAttribute('aria-valuetext')
+    slider.disabled=false
+    $('#param').textContent=local(item.label)
     $('#story').textContent=local(item.text)
     $('#deeper').textContent=local(item.ask)
     slider.value=s().value
@@ -111,19 +147,44 @@ export function workbench($,ask){
     paint()
     run()
   }
-  fields.forEach((field,index)=>{
+  creative.forEach((b,i)=>b.onclick=()=>{imageMode=i===0;show(0)})
+  function openStudio(){
+    imageMode=true
+    show(0)
+    tabs.scrollIntoView({block:'start'})
+  }
+  $('#hero-draw').onclick=$('#create-link').onclick=e=>{
+    e.preventDefault()
+    if(location.hash!=='#generate')history.pushState(null,'','#generate')
+    openStudio()
+  }
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#generate')openStudio()
+    else if(location.hash==='#lab')show(1)
+  })
+  if(location.hash==='#generate')window.addEventListener('load',openStudio,{once:true})
+  order.forEach(index=>{
     const button=document.createElement('button')
     button.id='tab-'+index
     button.setAttribute('role','tab')
     button.setAttribute('aria-controls','experiment')
-    button.onclick=()=>show(index)
+    button.onclick=()=>{
+      if(index===0&&at!==0)imageMode=true
+      if(location.hash==='#generate'&&index!==0)history.replaceState(null,'','#lab')
+      show(index)
+    }
     button.onkeydown=e=>{
-      const to={ArrowRight:(at+1)%6,ArrowDown:(at+1)%6,ArrowLeft:(at+5)%6,ArrowUp:(at+5)%6,Home:0,End:5}[e.key]
-      if(to!==undefined){e.preventDefault();show(to,true)}
+      const p=order.indexOf(at)
+      const to={ArrowRight:(p+1)%6,ArrowDown:(p+1)%6,ArrowLeft:(p+5)%6,ArrowUp:(p+5)%6,Home:0,End:5}[e.key]
+      if(to!==undefined){e.preventDefault();show(order[to],true)}
     }
     tabs.append(button)
   })
-  slider.oninput=()=>{s().value=Number(slider.value);paint()}
+  slider.oninput=()=>{
+    if(at===1)return cv.set(Number(slider.value))
+    s().value=Number(slider.value)
+    paint()
+  }
   act.onclick=()=>{
     const current=s()
     if(!at){
@@ -143,10 +204,7 @@ export function workbench($,ask){
     }
     paint()
   }
-  $('.lab-question').onclick=()=>{
-    const field=fields[at]
-    ask(local(field.ask)+'\n'+(lang?'Workbench':'当前实验')+' · '+local(field.title)+' / '+local(field.label)+' '+$('#val').textContent)
-  }
+  $('.lab-question').onclick=()=>ask($('#deeper').textContent)
   canvas.onpointerdown=e=>{
     if(at!==0)return
     dragging=[e.clientX,e.clientY,rx,ry]
@@ -171,10 +229,16 @@ export function workbench($,ask){
   document.addEventListener('visibilitychange',run)
   document.addEventListener('daylight',paint)
   document.addEventListener('previewready',paint)
-  return {localize(language){
+  function context(){
+    if(at===1)return cv.context()
+    if(isImage())return studio.context()
+    return [fields[at].mode,fields[at].label[1],$('#val').textContent,
+      at===2?(s().resume?'resumed':'paused after planning'):at===5?(s().count%2?'capacity-aware':'round robin'):right.textContent].join(' · ')
+  }
+  return {context,openStudio,localize(language){
     lang=language
-    for(const [i,btn] of [...tabs.children].entries()){
-      btn.innerHTML='<small>0'+(i+1)+'</small><span>'+local(fields[i].title)+'</span>'+icons
+    for(const i of order){
+      $('#tab-'+i).innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg><span>'+local(fields[i].title)+'</span>'
     }
     show(at)
   }}

@@ -61,31 +61,6 @@ function form(c,t,v,state,en,shape,rx,ry){
   text(c,en?'Drag to rotate':'拖动旋转',46,390,20,muted,'left')
   return shape?'3D / WEBGL':'3D / CANVAS'
 }
-function vision(c,t,v,state,en) {
-  const map = state.count+2
-  let seen=0
-  const bars=Array(24).fill(0)
-  for(let i=0;i<14;i++)halo(c,130+i*39,279-95*sin(i*.36+map),118,i%3?'#146cb124':'#8556c233')
-  for(let i=0;i<120;i++){
-    const x=54+((i*127.019+map*21.3)%555)
-    const y=88+(i*i*451.73+i*95.51+map*142.1)%292
-    const u=(cos(i*140.31+map)+1)*.43+.11
-    bars[Math.floor(u*24)]++
-    halo(c,x,y,7+u*12,'#9cbfff45')
-    dot(c,x,y,1.2+u*u*3.6,'rgba(240,250,255,'+u+')')
-    if(u>=v){
-      seen++
-      for(const dx of [-1,1])for(const dy of [-1,1])
-        line(c,[x+dx*5,y+dy*10,x+dx*10,y+dy*10,x+dx*10,y+dy*5],orange,1.8)
-    }
-  }
-  line(c,[650,92,650,381],'#ffffff2b')
-  text(c,String(seen).padStart(2,'0'),782,196,87)
-  text(c,en?'stars selected':'颗星被标记',782,234,22,muted)
-  bars.forEach((n,i)=>box(c,686+i*8,350-n*5,6,n*5,2,i/24>=v?orange:'#465875'))
-  line(c,[686+192*v,265,686+192*v,361],white,2)
-  return 'LUMA / '+Math.round(v*255)
-}
 function agents(c,t,v,s,en){
   const progress=s.resume?Math.min(2,(performance.now()-s.resume)*(.5+v)*.00088):0
   const labels=en?['Plan','Run tool','Review']:['任务规划','工具执行','结果检查']
@@ -206,4 +181,4 @@ function infra(c,t,v,s,en){
   text(c,(en?'Queue growth  ':'队列增长  ')+'+'+waiting+'/s',170,380,21,waiting?orange:muted)
   return en?'SIMULATION':'调度模拟'
 }
-export const sketches=[form,vision,agents,layout,home,infra]
+export const sketches=[form,null,agents,layout,home,infra]
