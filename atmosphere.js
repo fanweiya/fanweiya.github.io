@@ -1,95 +1,147 @@
-export function atmosphere($) {
-  const root = document.documentElement, hero = $('.hero'), landscape = $('#landscape')
-  const canvas = $('#wind'), ctx = canvas.getContext('2d')
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const buttons = document.querySelectorAll('.phases button')
-  const particles = Array.from({length:94},() => ({
-    x:Math.random(), y:Math.random(), size:Math.random(),phase:Math.random()*Math.PI*2
-  }))
-  let mode = 'auto', request = 0, width, height, running = false, frame
+import {background,coast} from './coast.js'
+import {gaze,fallback} from './gaze.js'
+
+export function atmosphere($,tr,openChat) {
+  const root=document.documentElement,hero=$('.hero'),landscape=$('#landscape')
+  const canvas=$('#wind'),ctx=canvas.getContext('2d'),pilot=$('#pilot')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const buttons=document.querySelectorAll('.phases button[data-phase]')
+  const robot=$('#robot'),motion=$('#motion')
+  const preference=localStorage.getItem('coast-motion')
+  let mode='auto',request=0,running=false,paused=preference?preference==='off':reduced.matches
+  let frame,last=0,time=0,width,height,scale,x0,y0,plate,head,pending=false
+  const enabled=()=>!paused
+  const pose=gaze(hero,robot,$('#query'),openChat,enabled)
   async function choose(next) {
-    mode = next
-    const phase = mode === 'auto' ? root.dataset.live : mode
-    const token = ++request
-    if (phase !== root.dataset.phase) {
-      const incoming = new Image()
-      incoming.src = './media/'+phase+'.webp'
-      try { await incoming.decode() } catch {
-        if (token === request) mode = root.dataset.phase
-        return
-      }
-      if (token !== request) return
-      const previous = document.createElement('div')
-      previous.className = 'previous'
-      previous.style.backgroundImage = getComputedStyle(landscape).backgroundImage
-      landscape.after(previous)
-      root.dataset.phase = phase
-      previous.getBoundingClientRect()
-      previous.style.opacity = '0'
-      setTimeout(() => previous.remove(),800)
-      $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--sky').trim()
+    mode=next
+    const phase=mode==='auto'?root.dataset.live:mode
+    const token=++request
+    const incoming=new Image()
+    incoming.src='./media/'+phase+'.webp'
+    try{await incoming.decode()}catch{
+      if(token===request) mode=root.dataset.phase
+      return
     }
-    buttons.forEach(btn => {
-      btn.classList.toggle('current',btn.dataset.phase === phase)
-      btn.setAttribute('aria-pressed',String(btn.dataset.phase === mode))
+    if(token!==request)return
+    if(phase!==root.dataset.phase){
+      if(!reduced.matches&&!paused){
+        const previous=document.createElement('div')
+        previous.className='previous'
+        previous.style.backgroundImage=getComputedStyle(landscape).backgroundImage
+        landscape.after(previous)
+        previous.getBoundingClientRect()
+        previous.style.opacity='0'
+        setTimeout(()=>previous.remove(),800)
+      }
+      root.dataset.phase=phase
+      $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--sky').trim()
+    }
+    buttons.forEach(btn=>{
+      btn.classList.toggle('current',btn.dataset.phase===phase)
+      btn.setAttribute('aria-pressed',String(btn.dataset.phase===mode))
     })
+    plate={phase,image:incoming,paint:null}
+    visibility()
   }
-  function resize() {
-    const dpr = Math.min(2,devicePixelRatio)
-    width = canvas.clientWidth
-    height = canvas.clientHeight
-    canvas.width = Math.round(width*dpr)
-    canvas.height = Math.round(height*dpr)
-    ctx.setTransform(dpr,0,0,dpr,0,0)
-    const w = Math.max(width,height*2.151), h = w/2.151
-    const x = innerWidth <= 800 ? .85 : matchMedia('(max-aspect-ratio:7/5)').matches ? .67 : .7
-    const robot = $('#robot')
-    robot.style.left = (width-w)*x+w*.733+'px'
-    robot.style.top = canvas.parentElement.offsetTop+(height-h)*.51+h*.445+'px'
-    robot.style.width = w*.121+'px'
-    robot.style.height = h*.35+'px'
+  function place(el,x,y,w,h,top=0){
+    el.style.left=x0+x*scale+'px';el.style.top=top+y0+y*scale+'px'
+    el.style.width=w*scale+'px';el.style.height=h*scale+'px'
   }
-  let last = -50
-  function draw(now) {
-    frame = requestAnimationFrame(draw)
-    if (now-last < 32) return
-    last = now
-    const night = root.dataset.phase === 'night'
-    const t = now/1000
-    ctx.clearRect(0,0,width,height)
-    for (const [i,p] of particles.entries()) {
-      const water = i < 65
-      const x = water ? p.x*width*.65 : (p.x + t*(.006+p.size*.003))%1*width
-      const y = water ? (.744+.208*p.y)*height : (.2+.8*p.y)*height+12*Math.sin(t+p.phase)
-      const fade = Math.max(0,Math.sin(t*(1.3+p.size)+p.phase))
-      if (fade < .02) continue
-      ctx.fillStyle = night ? '#ffeab5' : '#fffaf2'
-      ctx.globalAlpha = fade*(water ? .76 : .53)
-      if (water) {
-        ctx.fillRect(x,y,p.size*8+.7,1.15)
-        if (fade>.87 && p.size>.6) ctx.fillRect(x+2,y-2,1,5)
-      } else {
-        ctx.beginPath()
-        ctx.arc(x,y,p.size*1.65+.25,0,Math.PI*2)
-        ctx.fill()
-      }
+  function resize(){
+    width=canvas.clientWidth;height=canvas.clientHeight
+    if(!width||!height)return
+    const dpr=Math.min(1.65,devicePixelRatio,2200/width,1550/height)
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)
+    const position=getComputedStyle(landscape).backgroundPosition.split(' ').map(parseFloat)
+    scale=Math.max(width/1840,height/855)
+    x0=(width-scale*1840)*position[0]/100
+    y0=(height-scale*855)*position[1]/100
+    place(robot,1328,368,248,337,canvas.parentElement.offsetTop)
+    place(pilot,1358,335,500,220)
+    ctx.scale(canvas.width/width,canvas.height/height)
+    ctx.translate(x0,y0);ctx.scale(scale,scale)
+    if(running&&!paused)draw(performance.now(),true)
+  }
+  async function initHead(){
+    if(pending||head)return
+    pending=true
+    try{
+      const gl=pilot.getContext('webgl2',{alpha:true,antialias:true})
+      if(!gl)return
+      const mod=await import('./pilot.js')
+      head=mod.pilot(pilot,gl)
+      pilot.addEventListener('webglcontextlost',e=>{
+        e.preventDefault()
+        head=null;pilot.hidden=true
+      },{once:true})
+      pilot.addEventListener('webglcontextrestored',()=>{pending=false;initHead()},{once:true})
+    }catch{head=null;pilot.hidden=true}
+  }
+  function draw(now,force=false){
+    if(!plate||!scale||paused||!running||document.hidden)return
+    if(!force&&now-last<31)return
+    const dt=last?Math.min(.04,Math.max(.001,(now-last)*.001)):1/30
+    last=now
+    time+=dt
+    ctx.clearRect(-x0/scale,-y0/scale,width/scale,height/scale)
+    if(!plate.paint)plate.paint=background(plate.image,plate.phase)
+    const p=pose(time,dt)
+    if(head){
+      try{head(p,plate.phase,plate.image)}catch{head=null}
     }
-    ctx.globalAlpha = 1
+    pilot.hidden=!head
+    plate.paint(ctx,!!head)
+    coast(ctx,plate.phase,time)
+    if(!head)fallback(ctx,p,plate.phase==='night')
+    else{
+      // The neck collar stays behind the freely pivoting helmet.
+      ctx.fillStyle='#202331';ctx.fillRect(1472,478,31,24)
+      ctx.fillStyle='#776c62';ctx.fillRect(1477,491,4,10)
+      ctx.fillStyle='#514843';ctx.fillRect(1472,496,30,2)
+    }
+    if(p.typing>0){
+      const screen=ctx.createRadialGradient(1390,554,0,1390,554,73)
+      screen.addColorStop(0,'#64e5ff7a');screen.addColorStop(1,'#8fffff00')
+      ctx.fillStyle=screen;ctx.globalAlpha=p.typing*(.79+.21*Math.sin(time*20))
+      ctx.fillRect(1317,481,146,146);ctx.globalAlpha=1
+    }
   }
-  function visibility() {
+  function animate(now){
+    draw(now)
+    frame=requestAnimationFrame(animate)
+  }
+  function visibility(){
     cancelAnimationFrame(frame)
-    if (running && !document.hidden && !reduced.matches) frame = requestAnimationFrame(draw)
-    else ctx.clearRect(0,0,width,height)
+    last=0
+    if(running&&!document.hidden&&!paused&&plate&&!$('#chat').open){
+      initHead()
+      frame=requestAnimationFrame(animate)
+    }else if(paused){
+      pilot.hidden=true
+      ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore()
+    }
   }
-  function start() {
+  function localize(){
+    const label=tr(paused?'play':'pause')
+    motion.title=label
+    motion.setAttribute('aria-label',label)
+    motion.classList.toggle('paused',paused)
+  }
+  function start(){
     choose('auto')
-    buttons.forEach(btn => btn.onclick = () => choose(btn.dataset.phase))
-    document.addEventListener('daylight',() => {if(mode === 'auto') choose('auto')})
+    buttons.forEach(btn=>btn.onclick=()=>choose(btn.dataset.phase))
+    motion.onclick=()=>{
+      paused=!paused
+      localStorage.setItem('coast-motion',paused?'off':'on')
+      localize();visibility()
+    }
+    document.addEventListener('daylight',()=>{if(mode==='auto')choose('auto')})
     new ResizeObserver(resize).observe(canvas)
-    new IntersectionObserver(entries => {running=entries[0].isIntersecting;visibility()}).observe(hero)
-    reduced.addEventListener('change',visibility)
+    new MutationObserver(visibility).observe($('#chat'),{attributeFilter:['open']})
+    new IntersectionObserver(entries=>{running=entries[0].isIntersecting;visibility()}).observe(hero)
+    reduced.addEventListener('change',()=>{paused=reduced.matches||localStorage.getItem('coast-motion')==='off';localize();visibility()})
     document.addEventListener('visibilitychange',visibility)
-    $('#sound').onclick = toggleSound
+    $('#sound').onclick=toggleSound
   }
   let audio
   async function toggleSound() {
@@ -120,5 +172,5 @@ export function atmosphere($) {
     else await audio.resume()
     $('#sound').setAttribute('aria-pressed',String(audio.state==='running'))
   }
-  return {start}
+  return {start,localize}
 }

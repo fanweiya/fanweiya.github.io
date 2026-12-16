@@ -1,6 +1,6 @@
-import {assistant} from './assistant.js?v=3'
-import {workbench} from './workbench.js?v=5'
-import {atmosphere} from './atmosphere.js'
+import {assistant} from './assistant.js?v=6'
+import {workbench} from './workbench.js?v=6'
+import {atmosphere} from './atmosphere.js?v=6'
 
 const $ = selector => document.querySelector(selector)
 const root = document.documentElement
@@ -16,6 +16,7 @@ const words = {
   up:['回到顶部','Back to top'],copy:['复制邮箱','Copy email'],copied:['已复制','Copied'],
   what:['FDE 做什么？','What’s an FDE?'],try:['试个场景','Try a scenario'],meet:['怎么联系？','Get in touch'],
   chatTitle:['fanweiya 的 AI 助手','fanweiya’s AI guide'],
+  hello:['和我聊聊','Let’s chat'],pause:['暂停动画','Pause motion'],play:['播放动画','Play motion'],
   welcome:['你好！我可以介绍 fanweiya 如何做现场工程，也可以帮你梳理一个工作流程。哪一步最费时间，或者最容易出错？','Hi! I can introduce fanweiya’s work or help you scope a change to a workflow. Which step takes the most time or causes the most errors?'],
   ask:['问问 AI，或聊一个现场难题…','Ask AI about me or your workflow…'],follow:['继续提问…','Ask a follow-up…'],
   example:['例如，工单需要人工分类，分错后还得重新派单。怎样小范围试用 AI，又能让人随时接手？','Suppose a team sorts support tickets manually and often has to reroute them. How could they pilot AI while keeping people in control?'],
@@ -34,7 +35,7 @@ const tr = key => words[key][lang]
 const label = (el, text) => {el.setAttribute('aria-label',text);el.title=text}
 const guide = assistant($,tr,['what','try','meet'],()=>lab.context(),()=>lab.openStudio())
 const lab = workbench($,guide.ask)
-const sky = atmosphere($)
+const sky = atmosphere($,tr,guide.show)
 const arrow = '<svg aria-hidden="true"><use href="#slash"/></svg>'
 function localize() {
   root.lang = lang ? 'en' : 'zh-CN'
@@ -59,6 +60,7 @@ function localize() {
     label(option,tr(option.dataset.phase === 'auto' ? 'sync' : option.dataset.phase))
   }
   guide.localize()
+  sky.localize()
   lab.localize(lang)
 }
 $('#language').onclick = () => {

@@ -13,11 +13,11 @@
   <link rel="icon" href="./media/mark.svg">
   <link rel="canonical" href="https://fanweiya.github.io/">
   <link rel="preload" as="font" href="./fonts/bricolage-grotesque-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./style.css?v=6">
   <link rel="stylesheet" href="./lab.css?v=5">
   <title>fanweiya · Forward Deployed Engineer</title>
   <script src="./clock.js"></script>
-  <script type="module" src="./main.js?v=5"></script>
+  <script type="module" src="./main.js?v=6"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -37,7 +37,11 @@
   </svg>
   <main>
     <section id="home" class="hero" aria-label="fanweiya">
-      <div class="painting" aria-hidden="true"><div id="landscape"></div><canvas id="wind"></canvas></div>
+      <div class="painting" aria-hidden="true">
+        <div id="landscape"></div>
+        <canvas id="wind"></canvas>
+        <canvas id="pilot" hidden></canvas>
+      </div>
       <header class="nav">
         <a href="#home" class="brand" aria-label="fanweiya"><svg><use href="#fw"/></svg></a>
         <nav>
@@ -64,10 +68,15 @@
           </div>
         </div>
       </div>
-      <button id="robot" type="button" aria-label="和 AI 助手对话"></button>
+      <button id="robot" type="button" aria-label="和 AI 助手对话" aria-haspopup="dialog" aria-controls="chat">
+        <span class="greeting" aria-hidden="true"><span data-i="hello"></span><svg><use href="#slash"/></svg></span>
+      </button>
       <div class="hero-footer">
         <a href="#lab" class="explore"><b><svg><use href="#down"/></svg></b><span data-i="explore">探索六个领域</span></a>
         <div class="phases" role="group" aria-label="切换天色">
+          <button id="motion" type="button" aria-label="暂停动画">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M7 4l12 8-12 8z"/></svg>
+          </button>
           <button data-phase="dawn"><svg><use href="#dawn"/></svg></button>
           <button data-phase="day"><svg><use href="#day"/></svg></button>
           <button data-phase="dusk"><svg><use href="#dusk"/></svg></button>

@@ -6,10 +6,12 @@ The site is published directly from the root of `main`. Run `python -m http.serv
 
 ## Content and interaction
 
-- `main.js` holds the Chinese and English introduction. `clock.js` and `atmosphere.js` select the coastal illustration using the visitor’s local clock. Sound is opt-in.
+- `main.js` holds the Chinese and English introduction. `clock.js` and `atmosphere.js` select the coastal illustration using the visitor’s local clock. Sound is opt-in. The play/pause button next to the sky controls remembers an explicit choice. On first visit, the scene respects the system’s reduced motion setting.
+- `coast.js` draws wind turbines, a paper glider, reflections, grass, gulls and night skies. `pilot.js` renders the robot’s articulated head with Three.js and `cloth.js` uses the original scarf as a texture on a wind-driven mesh. They share the panorama’s 1840 × 855 coordinate space. The seated body and laptop stay in the illustration.
+- `gaze.js` handles pointer tracking, dragging, blinking and the short greeting before chat. Without WebGL 2 the original helmet keeps animated eyes. The page uses pointer positions and typing events locally without recording them or accessing a camera.
 - [Workbench](https://fanweiya.github.io/#lab) opens the vision viewer. `workbench.js` manages six fields, `sketches.js` renders the local simulations, and `shape.js` loads Three.js on demand.
 - [Create an image](https://fanweiya.github.io/#generate) opens the image form. `generator.js` sends the prompt and aspect ratio to the public image gateway only on submission. A single default model is configured in the request. The gateway handles any fallback. Images are decoded locally for preview and download. The page keeps no gallery or prompt history. Cancel stops the browser request and may leave an upstream job running.
-- `assistant.js` contains the public profile and the streaming client. Sending a question shares it, the active experiment settings and results, and up to three recent exchanges with the configured public AI endpoint. The client keeps conversation history in memory. Only the language preference goes into local storage.
+- `assistant.js` contains the public profile and the streaming client. Sending a question shares it, the active experiment settings and results, and up to three recent exchanges with the configured public AI endpoint. The client keeps conversation history in memory. Local storage holds the language and motion preferences.
 
 ## Vision data
 

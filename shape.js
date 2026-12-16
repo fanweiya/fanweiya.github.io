@@ -1,4 +1,4 @@
-import * as T from './vendor/three.js'
+import * as T from './vendor/three.js?v=187b'
 
 // A studio light rig, drawn locally to avoid an HDR texture download.
 function softboxes(){

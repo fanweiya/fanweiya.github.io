@@ -64,7 +64,7 @@ export function workbench($,ask){
     const surface=document.createElement('canvas')
     const gl=surface.getContext('webgl2',{alpha:true,antialias:true})
     if(!gl)return
-    const {sculpture}=await import('./shape.js')
+    const {sculpture}=await import('./shape.js?v=6')
     renderShape=sculpture(surface,gl)
     surface.addEventListener('webglcontextlost',()=>{renderShape=null;loading=false;paint()},{once:true})
     paint()
