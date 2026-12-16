@@ -3,27 +3,24 @@ const presets=[
   ['海底花园','Reef garden','潜水机器人探照灯照亮了深海的荧光珊瑚花园，透明水母缓缓漂过，靛蓝和琥珀色，手绘动画电影质感。','A tiny diving robot illuminates a garden of glowing corals and floating jellyfish. Indigo and amber, hand-painted animation still.'],
   ['云上电车','Sky tram','一辆橘红色电车穿过云海上的高架桥，远处风车转动，日出玫瑰金，细腻的纸雕微缩景观，移轴镜头。','A vermilion tram on a viaduct above a sea of clouds, windmills in the distance, rose-gold sunrise, miniature paper diorama, tilt shift.']
 ]
-const friendly={'sensenova-u1.5-lite':'SenseNova U1.5 Lite','agnes-image-2.1-flash':'Agnes Image 2.1 Flash',zimage:'Z-Image'}
 const messages={
   blank:['先写一句画面描述。','Describe your image first.'],
   waiting:['正在生成，可切换到其他工作台。','Generating. You can explore other tabs.'],
   stopped:['已停止等待。','Stopped waiting.'],
   unsafe:['请改用适合公开展示的画面描述。','Please use a family-friendly description.'],
   limited:['请求较多，请稍后再试。','Service busy. Try again later.'],
-  timeout:['等待超时。请重试或更换模型。','Timed out. Retry or switch models.'],
-  fail:['未收到可用的图片。请重试或换个模型。','No usable image returned. Retry or switch models.'],
-  fallback:['首选模型未出图，已自动切换。','The gateway switched to another model.'],
+  timeout:['等待超时，请稍后重试。','Timed out. Please try again later.'],
+  fail:['未收到可用的图片，请稍后重试。','No usable image returned. Please try again later.'],
   empty:['','']
 }
-async function requestImage(prompt,model,aspect,signal){
+async function requestImage(prompt,aspect,signal){
   const response=await fetch('https://ai.fanweiya.qzz.io/v1/images/generations',{
     method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal,
     headers:{'Content-Type':'application/json',Authorization:'Bearer public'},
-    body:JSON.stringify({model,n:1,aspect_ratio:aspect,response_format:'b64_json',prompt})
+    body:JSON.stringify({model:'sensenova-u1.5-lite',n:1,aspect_ratio:aspect,response_format:'b64_json',prompt})
   })
   if(!response.ok)throw Error(response.status===429?'limited':'fail')
   const result=await response.json()
-  const actual=response.headers.get('X-Gateway-Actual-Model')||result.model
   const b64=result.data?.[0]?.b64_json
   if(typeof b64!=='string'||b64.length>36e6)throw Error('fail')
   const raw=atob(b64.replace(/^data:image\/(?:webp|png|jpeg);base64,/, ''))
@@ -37,11 +34,12 @@ async function requestImage(prompt,model,aspect,signal){
   try{
     await img.decode()
     signal.throwIfAborted()
-    return {url,type,actual:/^[\w.\/-]{1,75}$/.test(actual||'')?actual:'',requested:model,width:img.naturalWidth,height:img.naturalHeight}
+    return {url,type,width:img.naturalWidth,height:img.naturalHeight}
   }catch(e){URL.revokeObjectURL(url);throw e}
 }
 export function generator($){
-  const prompt=$('#prompt'),form=$('#generate-form'),submit=$('#make'),art=$('#art'),save=$('#save-art'),model=$('#model')
+  const prompt=$('#prompt'),form=$('#generate-form'),submit=$('#make'),art=$('#art'),save=$('#save-art')
+  const ratio=()=>form.elements.namedItem('ratio').value
   let en=0,active=null,status='empty',selected=0,result=null,start=0,clock
   const t=(zh,english)=>en?english:zh
   const buttons=presets.map((pair,i)=>{
@@ -63,14 +61,13 @@ export function generator($){
       $('#submeter').textContent=result?result.width+' × '+result.height:t('示例图','Example')
     }
     art.alt=result?t('本次生成的图像','Generated image'):presets[0][2+en]
-    const actual=result?(friendly[result.actual]||result.actual||t('未报告','Unreported')):friendly['sensenova-u1.5-lite']
-    $('#credit').textContent=(result?t('实际模型 · ','Rendered by '):t('示例 · ','Example · '))+actual
+    $('#art-caption').textContent=result?t('生成结果','Generated image'):presets[0][en]
     save.hidden=!result
     save.textContent=t('下载原图 ↓','Download ↓')
     $('#image-status').textContent=messages[status][en]
     submit.textContent=active?t('停止等待','Cancel'):t('生成图片 ↗','Generate image ↗')
     $('#processing').hidden=!active
-    form.querySelectorAll('select,textarea,#presets button').forEach(el=>el.disabled=!!active)
+    form.querySelectorAll('input,textarea,#presets button').forEach(el=>el.disabled=!!active)
     if(active)time()
   }
   form.onsubmit=async event=>{
@@ -90,12 +87,12 @@ export function generator($){
     status='waiting'
     render()
     try{
-      const next=await requestImage(text,model.value,$('#ratio').value,controller.signal)
+      const next=await requestImage(text,ratio(),controller.signal)
       if(result)URL.revokeObjectURL(result.url)
       result=next
       art.src=save.href=next.url
       save.download='fanweiya-'+Date.now()+'.'+next.type
-      status=next.actual&&next.requested!=='image'&&next.requested!==next.actual?'fallback':'empty'
+      status='empty'
     }catch(e){
       status=timeout?'timeout':controller.signal.aborted?'stopped':e.message==='limited'?'limited':'fail'
     }finally{
@@ -107,6 +104,6 @@ export function generator($){
   }
   return {
     show(language){en=language;render()},
-    context:()=> 'Image generation. Preferred model '+model.value+', aspect ratio '+$('#ratio').value+'. Status '+status+'. '+(result?'Last result model reported by the gateway: '+(result.actual||'unknown')+'.':'Only an example is displayed.')
+    context:()=> 'Image generation. Selected aspect ratio '+ratio()+'. Status '+status+'. '+(result?'Last image dimensions '+result.width+' x '+result.height+'.':'Only an example is displayed.')
   }
 }

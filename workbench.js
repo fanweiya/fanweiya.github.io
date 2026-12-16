@@ -1,5 +1,5 @@
 import {vision} from './vision.js'
-import {generator} from './generator.js'
+import {generator} from './generator.js?v=3'
 import {sketches, surroundings} from './sketches.js?v=2'
 
 const fields = [

@@ -14,10 +14,10 @@
   <link rel="canonical" href="https://fanweiya.github.io/">
   <link rel="preload" as="font" href="./fonts/bricolage-grotesque-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css?v=2">
-  <link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./lab.css?v=3">
   <title>fanweiya · Forward Deployed Engineer</title>
   <script src="./clock.js"></script>
-  <script type="module" src="./main.js?v=2"></script>
+  <script type="module" src="./main.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -107,7 +107,7 @@
                 <div id="photo"><img id="art" src="./media/vision/coast.webp" loading="lazy" alt="">
                   <div id="processing" hidden><span></span></div>
                 </div>
-                <div class="art-info"><span id="credit"></span><a id="save-art" hidden></a></div>
+                <div class="art-info"><span id="art-caption"></span><a id="save-art" hidden></a></div>
               </div>
               <div class="stage" hidden><canvas width="960" height="432" id="screen" role="img"></canvas></div>
             </div>
@@ -126,15 +126,16 @@
                 <label for="prompt" data-i="prompt"></label>
                 <textarea id="prompt" required maxlength="800" rows="4"></textarea>
                 <div id="presets"></div>
-                <div class="models">
-                  <label><span data-i="model"></span><select id="model">
-                    <option value="sensenova-u1.5-lite">SenseNova U1.5 Lite</option>
-                    <option value="agnes-image-2.1-flash">Agnes Image 2.1 Flash</option>
-                    <option value="zimage">Z-Image</option>
-                    <option value="image" data-i="auto"></option>
-                  </select></label>
-                  <label><span data-i="ratio"></span><select id="ratio"><option>1:1</option><option>16:9</option><option>9:16</option><option>4:3</option><option>3:4</option></select></label>
-                </div>
+                <fieldset class="ratios">
+                  <legend data-i="ratio"></legend>
+                  <div>
+                    <label><input type="radio" name="ratio" value="1:1" checked><span>1:1</span></label>
+                    <label><input type="radio" name="ratio" value="16:9"><span>16:9</span></label>
+                    <label><input type="radio" name="ratio" value="9:16"><span>9:16</span></label>
+                    <label><input type="radio" name="ratio" value="4:3"><span>4:3</span></label>
+                    <label><input type="radio" name="ratio" value="3:4"><span>3:4</span></label>
+                  </div>
+                </fieldset>
                 <p data-i="artNote"></p>
                 <button id="make" class="primary" type="submit"></button>
                 <div id="image-status" role="status"></div>
