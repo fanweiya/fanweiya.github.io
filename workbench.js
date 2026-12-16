@@ -153,7 +153,7 @@ export function workbench($,ask){
     show(0)
     tabs.scrollIntoView({block:'start'})
   }
-  $('#hero-draw').onclick=$('#create-link').onclick=e=>{
+  $('#hero-draw').onclick=e=>{
     e.preventDefault()
     if(location.hash!=='#generate')history.pushState(null,'','#generate')
     openStudio()

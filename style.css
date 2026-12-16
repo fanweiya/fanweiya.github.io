@@ -23,7 +23,7 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .painting .previous{transition:opacity .75s}
 .painting:after{content:"";background:linear-gradient(180deg,rgba(236,246,253,.46),transparent 19%,transparent 79%,rgba(1,16,40,.32) 100%),linear-gradient(90deg,rgba(243,249,250,.25),transparent 54%)}
 [data-phase=night] .painting:after{background:linear-gradient(180deg,rgba(2,12,38,.17),transparent 23%,transparent 76%,rgba(2,12,33,.35))}
-.nav,.hero-footer,.lab-title,footer,.contact{display:flex;justify-content:space-between;align-items:center}
+.nav,.hero-footer,footer,.contact{display:flex;justify-content:space-between;align-items:center}
 .nav,.hero-footer{position:absolute;left:var(--edge);right:var(--edge);z-index:2}
 .nav{top:clamp(24px,4.6vh,60px)}
 .brand{display:inline-flex;align-items:center}
