@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+vendor/** linguist-vendored
+vendor/three.js -whitespace

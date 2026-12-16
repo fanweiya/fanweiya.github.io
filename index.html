@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dbeaf5">
+  <meta name="description" content="fanweiya · Forward Deployed Engineer（FDE）。从现场需求到系统集成、模型部署和效果验证。体验六个交互实验，或与 AI 讨论你的业务流程。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; connect-src 'self' https://ai.fanweiya.qzz.io; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+  <meta property="og:title" content="fanweiya · Forward Deployed Engineer">
+  <meta property="og:description" content="From fieldwork to production. Explore six hands-on engineering experiments or talk through a workflow with AI.">
+  <meta property="og:url" content="https://fanweiya.github.io/">
+  <meta property="og:image" content="https://fanweiya.github.io/media/day.webp">
+  <link rel="icon" href="./media/mark.svg">
+  <link rel="canonical" href="https://fanweiya.github.io/">
+  <link rel="preload" as="font" href="./fonts/bricolage-grotesque-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <title>fanweiya · Forward Deployed Engineer</title>
+  <script src="./clock.js"></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="fw" viewBox="0 0 54 42"><path fill="currentColor" stroke="none" d="M1 36 12 6h26l-3 8H19l-1.8 5H29l-3 8H14.2l-3.3 9zM22 36l3-7h4l5-13h9l-5 13h3l6-15h7l-9 22z"/><circle cx="47" cy="7" r="5" stroke="none" fill="#ff5a20"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="slash" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 28 28"><path fill="currentColor" stroke="none" d="M11 3C10 11 8 14 0 15c8 1 10 4 11 12 1-8 4-11 12-12-8-1-11-4-12-12ZM22 0c-.5 4-2 6-6 6.5 4 .5 5.5 2 6 6.5.5-4.5 2-6 6-6.5C24 6 22.5 4 22 0Z"/></symbol>
+    <symbol id="dawn" viewBox="0 0 24 24"><path d="M1.5 17h21M5 21h14M6 17a6 6 0 1 1 12 0M12 8V1M9 4l3-3 3 3M3 8l2 2M21 8l-2 2"/></symbol>
+    <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.8"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4 4l1.8 1.8M18.2 18.2 20 20M4 20l1.8-1.8M18.2 5.8 20 4"/></symbol>
+    <symbol id="dusk" viewBox="0 0 24 24"><path d="M1.5 17h21M5 21h14M6 17a6 6 0 1 1 12 0M12 8V1M9 5l3 3 3-3M3 8l2 2M21 8l-2 2"/></symbol>
+    <symbol id="night" viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.3 9.3 0 1 0 21 14Z"/><path d="M18 3v6M15 6h6"/></symbol>
+    <symbol id="auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+  </svg>
+  <main>
+    <section id="home" class="hero" aria-label="fanweiya">
+      <div class="painting" aria-hidden="true"><div id="landscape"></div><canvas id="wind"></canvas></div>
+      <header class="nav">
+        <a href="#home" class="brand" aria-label="fanweiya"><svg><use href="#fw"/></svg></a>
+        <nav>
+          <a href="#lab" data-i="work">工作台</a>
+          <a href="#about" data-i="about">关于我</a>
+          <a class="github" href="https://github.com/fanweiya" target="_blank" rel="noopener">GitHub <svg><use href="#slash"/></svg></a>
+          <button type="button" id="language" aria-label="Switch to English">EN</button>
+          <button type="button" class="sound" aria-pressed="false" id="sound"><span></span><span></span><span></span><span></span><span></span></button>
+        </nav>
+      </header>
+      <div class="intro">
+        <div class="role"><i></i><span>Forward Deployed Engineer</span></div>
+        <h1>fanweiya<span>.</span></h1>
+        <p class="tagline" data-i="tagline">我和一线团队一起，把 AI 接进每天用的系统。</p>
+        <div class="ask-wrap">
+          <form class="ask" id="ask">
+            <svg class="star"><use href="#spark"/></svg>
+            <input id="query" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="问问 AI，或聊一个现场难题…" aria-label="向 AI 提问">
+            <button type="submit" class="send"><svg><use href="#arrow"/></svg></button>
+          </form>
+          <div class="suggestions"><button data-ask="what">FDE 做什么？</button><button data-ask="try">试个场景</button><button data-ask="meet">怎么联系？</button></div>
+        </div>
+      </div>
+      <button id="robot" type="button" aria-label="和 AI 助手对话"></button>
+      <div class="hero-footer">
+        <a href="#lab" class="explore"><b><svg><use href="#down"/></svg></b><span data-i="explore">探索六个领域</span></a>
+        <div class="phases" role="group" aria-label="切换天色">
+          <button data-phase="dawn"><svg><use href="#dawn"/></svg></button>
+          <button data-phase="day"><svg><use href="#day"/></svg></button>
+          <button data-phase="dusk"><svg><use href="#dusk"/></svg></button>
+          <button data-phase="night"><svg><use href="#night"/></svg></button>
+          <button data-phase="auto"><svg><use href="#auto"/></svg><span data-i="auto">自动</span><time id="time"></time></button>
+        </div>
+      </div>
+    </section>
+    <section class="lab wrap" id="lab">
+      <div class="kicker"><i></i>01 / 02 &nbsp; &nbsp; WORKBENCH</div>
+      <div class="lab-title"><h2 data-i="workTitle">工程工作台</h2><span data-i="labNote">六个交互实验，看看不同选择如何影响结果。</span></div>
+      <div class="work-area">
+        <div class="tabs" role="tablist" aria-label="工作领域" id="tabs"></div>
+        <article class="experiment" id="experiment" role="tabpanel">
+          <div class="stage"><canvas width="960" height="432" id="screen" role="img"></canvas>
+            <div class="readout"><span id="meter"></span><span id="submeter"></span></div>
+          </div>
+          <div class="controls"><div class="adjust"><label for="slider" id="param"></label><output for="slider" id="val"></output><input id="slider" type="range" min="0" max="100"></div>
+          <button type="button" id="act"></button></div>
+          <h3 id="skills"></h3>
+          <p id="story"></p>
+          <button class="lab-question"><svg><use href="#spark"/></svg><span id="deeper"></span><svg><use href="#slash"/></svg></button>
+        </article>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap">
+        <div class="kicker"><i></i>02 / 02 &nbsp; &nbsp; ABOUT</div>
+        <h2 data-i="bioTitle">你好，我是 fanweiya。</h2>
+        <p data-i="bio"></p>
+        <div class="contact">
+          <a href="mailto:fanweiya.ai@gmail.com">fanweiya.ai@gmail.com <svg><use href="#slash"/></svg></a>
+          <button id="copy"><svg><use href="#copy"/></svg></button><span role="status" id="copied"></span>
+        </div>
+        <footer><a href="#home" class="brand" aria-label="fanweiya"><svg><use href="#fw"/></svg></a>
+          <a href="https://github.com/fanweiya" target="_blank" rel="noopener">GitHub <svg><use href="#slash"/></svg></a>
+          <a href="#home"><span data-i="up">回到顶部</span><svg><use href="#down"/></svg></a></footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="chat" aria-labelledby="chatTitle">
+    <div class="dialog-inner">
+      <div class="chat-head"><svg class="star"><use href="#spark"/></svg>
+        <h2 id="chatTitle" data-i="chatTitle">fanweiya 的 AI 助手</h2>
+        <button id="clear"><svg><use href="#trash"/></svg></button>
+        <button id="dismiss"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="conversation" aria-live="polite" role="log"></div>
+      <p class="privacy" data-i="notice"></p>
+      <form class="ask" id="reply">
+        <input id="follow" maxlength="500" placeholder="继续提问…" autocomplete="off" enterkeyhint="send">
+        <button class="send" type="submit"><svg><use href="#arrow"/></svg></button>
+      </form>
+    </div>
+  </dialog>
+  <noscript>fanweiya · Forward Deployed Engineer。请开启 JavaScript 体验互动与 AI 对话，或邮件联系 fanweiya.ai@gmail.com。</noscript>
+</body>
+</html>
