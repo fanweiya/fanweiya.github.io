@@ -20,7 +20,7 @@ const words = {
   welcome:['你好！我可以介绍 fanweiya 如何做现场工程，也可以帮你梳理一个工作流程。哪一步最费时间，或者最容易出错？','Hi! I can introduce fanweiya’s work or help you scope a change to a workflow. Which step takes the most time or causes the most errors?'],
   ask:['问问 AI，或聊一个现场难题…','Ask AI about me or your workflow…'],follow:['继续提问…','Ask a follow-up…'],
   example:['例如，工单需要人工分类，分错后还得重新派单。怎样小范围试用 AI，又能让人随时接手？','Suppose a team sorts support tickets manually and often has to reroute them. How could they pilot AI while keeping people in control?'],
-  notice:['fanweiya.github.io 会将你的问题、近期对话和当前实验参数发送至外部 AI 服务。回答可能有误，请勿输入隐私信息。','fanweiya.github.io sends your questions, recent messages and lab settings to an external AI service. Answers may be inaccurate. Keep personal details private.'],
+  notice:['fanweiya.github.io 会将你的问题、近期对话等信息发送至外部 AI 服务。回答可能有误，请勿输入隐私信息。','fanweiya.github.io sends information such as your questions and recent messages to an external AI service. Answers may be inaccurate. Keep personal details private.'],
   waiting:['正在想…','Thinking…'],retry:['重试','Retry'],error:['暂时没有收到完整回答。可以重试，或通过 fanweiya.ai@gmail.com 联系本人。','I couldn’t get a full reply. Try again or email fanweiya.ai@gmail.com.'],
   limited:['现在提问的人有点多，请稍后再试。','The assistant is busy. Please try again shortly.'],
   send:['发送问题','Send question'],stop:['停止回答','Stop response'],stopped:['已停止回答。','Response stopped.'],
