@@ -1,7 +1,3 @@
-#hero-draw{display:flex;align-items:center;gap:4px;min-height:36px;font-weight:650;font-size:clamp(13px,.99vw,18px)}
-#hero-draw:hover{color:#ce4817}
-[data-phase=night] #hero-draw:hover{color:#ffae74}
-@media(max-width:530px){#hero-draw{font-size:clamp(10.5px,3.1vw,14px)}}
 /* Workbench */
 .lab [hidden]{display:none!important}
 .lab{--amber:#ffab74;--steel:#b1c4d7;--line:#ffffff21;--mono:Consolas,"Liberation Mono",monospace;width:min(87%,1340px);padding:clamp(54px,5.5vw,108px) 0}

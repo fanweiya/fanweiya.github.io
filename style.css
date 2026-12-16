@@ -174,8 +174,7 @@ dialog[open]{animation:open .22s ease-out}
 }
 @media(max-width:530px){
   nav{gap:15px;font-size:13px}.nav .github{display:none}
-  .suggestions{gap:0;justify-content:space-between;padding-inline:2px}
-  .suggestions button{font-size:clamp(11px,3.1vw,14px)}
+  .suggestions{gap:22px;padding-inline:2px}
   .explore span{display:none}
   .hero-footer{bottom:calc(16px + env(safe-area-inset-bottom))}
   .explore b{height:42px;width:42px}
@@ -192,7 +191,7 @@ dialog[open]{animation:open .22s ease-out}
   footer{gap:18px}
 }
 @media(max-height:745px) and (max-width:800px){.intro{top:76px}.painting{height:55%}.ask-wrap{margin-top:15px}h1{margin:7px 0 12px}}
-@media(max-width:370px){.suggestions button{font-size:10.5px}.tagline{font-size:13.5px}}
+@media(max-width:370px){.tagline{font-size:13.5px}}
 @media(min-width:801px) and (max-width:1160px) and (max-aspect-ratio:7/5){
   .nav{top:30px}.hero-footer{bottom:36px}.ask-wrap{margin-top:35px}
   .intro{top:40%}h1{margin-bottom:22px}

@@ -1,5 +1,5 @@
 import {assistant} from './assistant.js?v=3'
-import {workbench} from './workbench.js?v=4'
+import {workbench} from './workbench.js?v=5'
 import {atmosphere} from './atmosphere.js'
 
 const $ = selector => document.querySelector(selector)

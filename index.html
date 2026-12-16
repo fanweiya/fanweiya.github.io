@@ -13,11 +13,11 @@
   <link rel="icon" href="./media/mark.svg">
   <link rel="canonical" href="https://fanweiya.github.io/">
   <link rel="preload" as="font" href="./fonts/bricolage-grotesque-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=4">
-  <link rel="stylesheet" href="./lab.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
+  <link rel="stylesheet" href="./lab.css?v=5">
   <title>fanweiya · Forward Deployed Engineer</title>
   <script src="./clock.js"></script>
-  <script type="module" src="./main.js?v=4"></script>
+  <script type="module" src="./main.js?v=5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -58,7 +58,10 @@
             <input id="query" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="问问 AI，或聊一个现场难题…" aria-label="向 AI 提问">
             <button type="submit" class="send"><svg><use href="#arrow"/></svg></button>
           </form>
-          <div class="suggestions"><button data-ask="what">FDE 做什么？</button><a href="#generate" id="hero-draw"><svg><use href="#spark"/></svg><span data-i="draw">AI 生图</span></a><button data-ask="meet">怎么联系？</button></div>
+          <div class="suggestions">
+            <button data-ask="what">FDE 做什么？</button>
+            <button data-ask="meet">怎么联系？</button>
+          </div>
         </div>
       </div>
       <button id="robot" type="button" aria-label="和 AI 助手对话"></button>
